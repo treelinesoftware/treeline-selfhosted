@@ -188,9 +188,9 @@ Installs were run in clean containers of Debian 12 and 13, Ubuntu 22.04 and 24.0
 
 ## Licence
 
-The installer and the four apps in `apps/` are under the [PolyForm Noncommercial License 1.0.0](LICENSE.md). You may use, change and share them for any noncommercial purpose. Commercial use, including selling them, needs permission: [contact Treeline Software](https://treelinesoftware.ca/#contact).
+The installer and all six apps, including WebMonitor and Time Tracker in their own repositories, are under the [PolyForm Noncommercial License 1.0.0](LICENSE.md). You may use, change and share them for any noncommercial purpose. Commercial use, including selling them, needs permission: [contact Treeline Software](https://treelinesoftware.ca/#contact).
 
-WebMonitor has its own MIT licence. Time Tracker's repository does not state a licence. Software the installer downloads, such as Node.js and Ollama, has its own terms.
+WebMonitor Pro and the AI Helpdesk subscription are sold separately. Software the installer downloads, such as Node.js and Ollama, has its own terms.
 
 ## For maintainers
 
