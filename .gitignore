@@ -1,0 +1,6 @@
+tools/private-words.txt
+node_modules/
+__pycache__/
+*.pyc
+.env
+data/

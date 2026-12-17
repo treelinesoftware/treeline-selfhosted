@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nasify</title>
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div id="app">
+    <nav id="sidebar">
+      <div class="panel nav-top">
+        <a class="logo" href="#/">
+          <img src="icon.svg" alt=""><span>Nasify</span>
+        </a>
+        <a class="nav-link" data-nav="home" href="#/"><svg viewBox="0 0 24 24"><path d="M12 3 2 11h3v10h5v-6h4v6h5V11h3z"/></svg>Home</a>
+        <a class="nav-link" data-nav="search" href="#/search"><svg viewBox="0 0 24 24"><path d="M10.5 3a7.5 7.5 0 0 1 5.93 12.1l5.24 5.24-1.41 1.41-5.24-5.24A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg>Search</a>
+        <a class="nav-link" data-nav="make" href="#/make"><svg viewBox="0 0 24 24"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8zm6 11 .9 2.6 2.6.9-2.6.9L18 20l-.9-2.6-2.6-.9 2.6-.9zM5 14l.7 1.8 1.8.7-1.8.7L5 19l-.7-1.8-1.8-.7 1.8-.7z"/></svg>Make a playlist</a>
+        <a class="nav-link" data-nav="videos" href="#/videos"><svg viewBox="0 0 24 24"><path d="M4 5h11a2 2 0 0 1 2 2v2.5l5-3v11l-5-3V17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>Videos</a>
+        <a class="nav-link" data-nav="karaoke" href="#/karaoke"><svg viewBox="0 0 24 24"><path d="M15.5 2a6.5 6.5 0 0 1 1.7 12.78L9.6 22.4a2 2 0 0 1-2.83 0l-1.17-1.17a2 2 0 0 1 0-2.83l7.62-7.62A6.5 6.5 0 0 1 15.5 2zm-4.3 9.66-5 5 1.17 1.17 5-5a6.6 6.6 0 0 1-1.17-1.17zM15.5 4a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"/></svg>Karaoke</a>
+      </div>
+      <div class="panel nav-lib">
+        <div class="lib-head">
+          <a class="nav-link" data-nav="library" href="#/library"><svg viewBox="0 0 24 24"><path d="M4 3h2v18H4zm5 0h2v18H9zm5.2.6 1.9-.7 6 17.2-1.9.7z"/></svg>Your Library</a>
+          <button class="icon-btn" id="new-playlist" title="Create playlist"><svg viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg></button>
+        </div>
+        <div id="side-list"></div>
+      </div>
+    </nav>
+
+    <main id="main">
+      <header id="topbar">
+        <div class="hist">
+          <button class="round-btn" onclick="history.back()" title="Back"><svg viewBox="0 0 24 24"><path d="M15.5 4.5 8 12l7.5 7.5-1.4 1.4L5.2 12l8.9-8.9z"/></svg></button>
+          <button class="round-btn" onclick="history.forward()" title="Forward"><svg viewBox="0 0 24 24"><path d="M8.5 4.5 16 12l-7.5 7.5 1.4 1.4 8.9-8.9-8.9-8.9z"/></svg></button>
+        </div>
+        <div class="mobile-nav">
+          <a href="#/" title="Home"><svg viewBox="0 0 24 24"><path d="M12 3 2 11h3v10h5v-6h4v6h5V11h3z"/></svg></a>
+          <a href="#/search" title="Search"><svg viewBox="0 0 24 24"><path d="M10.5 3a7.5 7.5 0 0 1 5.93 12.1l5.24 5.24-1.41 1.41-5.24-5.24A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg></a>
+          <a href="#/make" title="Make a playlist"><svg viewBox="0 0 24 24"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8zm6 11 .9 2.6 2.6.9-2.6.9L18 20l-.9-2.6-2.6-.9 2.6-.9zM5 14l.7 1.8 1.8.7-1.8.7L5 19l-.7-1.8-1.8-.7 1.8-.7z"/></svg></a>
+          <a href="#/videos" title="Videos"><svg viewBox="0 0 24 24"><path d="M4 5h11a2 2 0 0 1 2 2v2.5l5-3v11l-5-3V17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg></a>
+          <a href="#/karaoke" title="Karaoke"><svg viewBox="0 0 24 24"><path d="M15.5 2a6.5 6.5 0 0 1 1.7 12.78L9.6 22.4a2 2 0 0 1-2.83 0l-1.17-1.17a2 2 0 0 1 0-2.83l7.62-7.62A6.5 6.5 0 0 1 15.5 2zm-4.3 9.66-5 5 1.17 1.17 5-5a6.6 6.6 0 0 1-1.17-1.17zM15.5 4a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"/></svg></a>
+          <a href="#/library" title="Your Library"><svg viewBox="0 0 24 24"><path d="M4 3h2v18H4zm5 0h2v18H9zm5.2.6 1.9-.7 6 17.2-1.9.7z"/></svg></a>
+        </div>
+        <div id="search-box" hidden>
+          <svg viewBox="0 0 24 24"><path d="M10.5 3a7.5 7.5 0 0 1 5.93 12.1l5.24 5.24-1.41 1.41-5.24-5.24A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg>
+          <input id="search-input" type="search" placeholder="What do you want to listen to?" autocomplete="off">
+        </div>
+        <div class="top-right">
+          <span id="scan-status"></span>
+          <button class="pill-btn" id="rescan-btn" title="Rescan the NAS for new music">Rescan</button>
+          <button class="avatar" id="avatar-btn" title="Account"></button>
+        </div>
+      </header>
+      <div id="view"></div>
+    </main>
+
+    <aside id="queue-panel" hidden></aside>
+
+    <footer id="player">
+      <div class="now">
+        <div class="now-cover"></div>
+        <div class="now-meta">
+          <a class="now-title" href="#/"></a>
+          <a class="now-artist" href="#/"></a>
+        </div>
+        <button class="icon-btn like-btn" id="now-like" title="Add to Favorites" hidden></button>
+        <button class="icon-btn" id="sleep-btn" title="Sleep timer" onclick="sleepMenu(event)"><svg viewBox="0 0 24 24"><path d="M14.5 2.5a9.5 9.5 0 1 0 7 15.9A8 8 0 0 1 14.5 2.5z"/></svg><span class="sleep-left"></span></button>
+        <button class="icon-btn" id="now-lyrics" title="Lyrics (L)" hidden><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm2 4v2h9V8zm0 4v2h12v-2z"/></svg></button>
+      </div>
+      <div class="controls">
+        <div class="buttons">
+          <button class="icon-btn" id="shuffle-btn" title="Shuffle"><svg viewBox="0 0 24 24"><path d="M17 3l4 4-4 4V8h-2.6l-3.1 4 3.1 4H17v-3l4 4-4 4v-3h-3.6L10 15.6 6.6 20H3v-2h2.6l3.1-4-3.1-4H3V8h3.6L10 12.4 13.4 8H17z" transform="translate(0,-1)"/></svg></button>
+          <button class="icon-btn" id="prev-btn" title="Previous"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zm3.5 7L19 5v14z"/></svg></button>
+          <button class="play-btn" id="play-btn" title="Play"></button>
+          <button class="icon-btn" id="next-btn" title="Next"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM5 5l9.5 7L5 19z"/></svg></button>
+          <button class="icon-btn" id="repeat-btn" title="Repeat"><svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2z"/></svg><span class="one">1</span></button>
+        </div>
+        <div class="progress">
+          <span id="t-cur">0:00</span>
+          <div class="bar" id="seek"><div class="fill"></div><div class="knob"></div></div>
+          <span id="t-dur">0:00</span>
+        </div>
+      </div>
+      <div class="extras">
+        <button class="icon-btn" id="sound-btn" title="Sound: equalizer and effects" onclick="toggleSoundPanel()"><svg viewBox="0 0 24 24"><path d="M6 3h2v6h2v2H4V9h2zm0 10h2v8H6zm5-10h2v10h2v2H9v-2h2zm0 14h2v4h-2zm5-14h2v2h2v2h-6V5h2zm0 6h2v12h-2z"/></svg></button>
+        <button class="icon-btn" id="queue-btn" title="Queue"><svg viewBox="0 0 24 24"><path d="M3 5h14v2H3zm0 6h14v2H3zm0 6h8v2H3zm12-1.5V21l5-2.75z"/></svg></button>
+        <button class="icon-btn" id="mute-btn" title="Mute"></button>
+        <div class="bar vol" id="vol"><div class="fill"></div><div class="knob"></div></div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="menu" hidden></div>
+  <div id="toast" hidden></div>
+  <audio id="audio" preload="auto"></audio>
+  <script src="mix.js"></script>
+  <script src="admin.js"></script>
+  <script src="sing.js"></script>
+  <script src="video.js"></script>
+  <script src="sound.js"></script>
+  <script src="timer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

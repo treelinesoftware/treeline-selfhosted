@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CookTracker</title>
+<meta name="theme-color" content="#1c3664">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="#/recipes"><img src="/icon.svg" alt="" width="30" height="30"><span>CookTracker</span></a>
+  <nav id="nav" aria-label="Main">
+    <a href="#/recipes">Recipes</a>
+    <a href="#/plan"><span class="wide">Menu plan</span><span class="slim">Plan</span></a>
+    <a href="#/pantry">Pantry</a>
+    <a href="#/shop">Shopping</a>
+    <a href="#/books"><span class="wide">Cookbooks</span><span class="slim">Books</span></a>
+    <a href="#/add">Add</a>
+    <a href="#/settings">Settings</a>
+  </nav>
+</header>
+<main id="main" tabindex="-1"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>CookTracker needs JavaScript turned on.</noscript>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Helpdesk</title>
+<link rel="icon" href="/static/treeline-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div id="login" class="center hidden">
+  <form id="loginForm" class="card narrow">
+    <div class="login-brand"><img src="/static/treeline-mark.svg" alt="Treeline Software"><div><h1>AI Helpdesk</h1><div class="muted">by Treeline Software</div></div></div>
+    <label>Username <input name="username" autocomplete="username" required></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="primary" type="submit">Sign in</button>
+    <p class="err" id="loginErr"></p>
+  </form>
+  <p class="byline">AI Helpdesk &middot; <a href="https://treelinesoftware.ca" target="_blank" rel="noopener">Treeline Software</a></p>
+</div>
+
+<div id="pwchange" class="center hidden">
+  <form id="pwForm" class="card narrow">
+    <h2>Set a new password</h2>
+    <p class="muted">At least 12 characters, using three of: lower case, upper case, digits, symbols.</p>
+    <label>Current password <input name="current" type="password" required autocomplete="current-password"></label>
+    <label>New password <input name="new" type="password" required autocomplete="new-password"></label>
+    <label>Repeat new password <input name="new2" type="password" required autocomplete="new-password"></label>
+    <button class="primary" type="submit">Save</button>
+    <p class="err" id="pwErr"></p>
+  </form>
+</div>
+
+<div id="app" class="hidden">
+  <header>
+    <a class="brand" href="#dashboard"><img src="/static/treeline-mark.svg" alt=""><span id="orgName">AI Helpdesk</span></a>
+    <nav id="nav"></nav>
+    <span class="who"><span id="whoami"></span> <button class="link" id="pwBtn">Password</button> <button class="link" id="logoutBtn">Sign out</button></span>
+  </header>
+  <main id="view"></main>
+  <footer class="byline">AI Helpdesk by <a href="https://treelinesoftware.ca" target="_blank" rel="noopener">Treeline Software</a></footer>
+</div>
+
+<div id="modal" class="modal hidden"><div class="card modal-body" id="modalBody"></div></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

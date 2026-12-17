@@ -1,0 +1,90 @@
+'use strict';
+// Built-in project templates. Task rows are [section, title, options, subtasks].
+// Options: start and due are days after the project's start date; also priority, repeat, labels, notes.
+const list = [
+  { id: 'website', name: 'Website', about: 'Plan, design, build and launch a website.', sections: ['Plan', 'Design', 'Build', 'Launch', 'Done'], tasks: [
+    [0, 'Agree on goals and audience', { start: 0, due: 3, priority: 'high' }],
+    [0, 'List the pages needed', { start: 2, due: 5 }],
+    [0, 'Choose the domain and hosting', { start: 3, due: 7 }],
+    [1, 'Sketch the main pages', { start: 6, due: 11 }],
+    [1, 'Pick colors, fonts and images', { start: 8, due: 13 }],
+    [1, 'Approve the design', { due: 15, priority: 'high' }],
+    [2, 'Write the page text', { start: 12, due: 21, labels: ['content'] }],
+    [2, 'Build the pages', { start: 16, due: 30 }, ['Home page', 'Other pages', 'Contact form']],
+    [2, 'Set up backups and HTTPS', { start: 26, due: 30 }],
+    [3, 'Test before launch', { start: 30, due: 34, priority: 'high' }, ['Phones and tablets', 'Links and forms', 'Page speed', 'Accessibility']],
+    [3, 'Go live', { due: 35, priority: 'high' }],
+    [3, 'Check the site a week later', { due: 42 }]] },
+  { id: 'release', name: 'App release', about: 'Take a version from plan to release.', sections: ['To do', 'In progress', 'Testing', 'Done'], tasks: [
+    [0, 'Decide what goes in this release', { start: 0, due: 2, priority: 'high' }],
+    [0, 'Build the features', { start: 2, due: 14 }],
+    [0, 'Fix known bugs', { start: 7, due: 14, labels: ['bug'] }],
+    [0, 'Update the version number and change notes', { due: 15 }],
+    [0, 'Test the release build', { start: 15, due: 18, priority: 'high' }, ['New install', 'Upgrade from the last version', 'Main features', 'Older devices']],
+    [0, 'Update screenshots and store listing', { start: 15, due: 18 }],
+    [0, 'Release', { due: 20, priority: 'high' }],
+    [0, 'Watch for crashes and feedback', { start: 20, due: 27 }]] },
+  { id: 'bugs', name: 'Bug tracker', about: 'Collect, sort and fix problems.', sections: ['New', 'Confirmed', 'Fixing', 'Ready to check', 'Done'], tasks: [
+    [0, 'Example: the Save button does nothing', { priority: 'medium', labels: ['bug'], notes: 'What happened:\n\nWhat you expected:\n\nSteps to see it again:\n1.\n\nDevice and version:' }],
+    [0, 'Go through new bugs', { due: 7, repeat: 'weekly' }]] },
+  { id: 'client', name: 'Client project', about: 'From first call to final invoice.', sections: ['Getting started', 'Work', 'Review', 'Wrap up', 'Done'], tasks: [
+    [0, 'Hold the first call', { due: 1, priority: 'high' }],
+    [0, 'Send the proposal and price', { start: 1, due: 4 }],
+    [0, 'Get the agreement signed', { due: 8, priority: 'high' }],
+    [0, 'Collect files and logins from the client', { start: 8, due: 11 }],
+    [1, 'Do the first draft', { start: 10, due: 20 }],
+    [1, 'Send the client an update', { due: 14, repeat: 'weekly' }],
+    [2, 'Get client feedback', { start: 20, due: 24 }],
+    [2, 'Make the changes', { start: 24, due: 29 }],
+    [3, 'Hand over the finished work', { due: 31, priority: 'high' }],
+    [3, 'Send the final invoice', { due: 32 }],
+    [3, 'Ask for a review or referral', { due: 38, priority: 'low' }]] },
+  { id: 'event', name: 'Event', about: 'Plan an event, from budget to thank-you notes.', sections: ['Planning', 'Promotion', 'On the day', 'Afterward', 'Done'], tasks: [
+    [0, 'Set the date, goal and budget', { start: 0, due: 4, priority: 'high' }],
+    [0, 'Book the venue', { start: 3, due: 10, priority: 'high' }],
+    [0, 'Confirm speakers or hosts', { start: 7, due: 18 }],
+    [0, 'Arrange food and equipment', { start: 14, due: 30 }, ['Food and drinks', 'Sound and screens', 'Seating']],
+    [1, 'Send invitations', { start: 12, due: 20 }],
+    [1, 'Send a reminder', { due: 38 }],
+    [2, 'Set up the room', { due: 45 }],
+    [2, 'Welcome guests', { due: 45 }],
+    [3, 'Send thank-you notes', { due: 47 }],
+    [3, 'Write down what to change next time', { due: 50 }]] },
+  { id: 'marketing', name: 'Marketing campaign', about: 'Plan, create, run and measure a campaign.', sections: ['Plan', 'Create', 'Running', 'Results', 'Done'], tasks: [
+    [0, 'Set the goal and budget', { start: 0, due: 3, priority: 'high' }],
+    [0, 'Describe who it is for', { start: 1, due: 4 }],
+    [0, 'Choose where to run it', { start: 3, due: 6 }],
+    [1, 'Write the copy', { start: 6, due: 12, labels: ['content'] }],
+    [1, 'Make the images or video', { start: 8, due: 15, labels: ['design'] }],
+    [1, 'Set up tracking links', { due: 15 }],
+    [2, 'Launch the campaign', { due: 17, priority: 'high' }],
+    [2, 'Check the numbers', { due: 24, repeat: 'weekly' }],
+    [3, 'Write up the results', { start: 45, due: 49 }]] },
+  { id: 'content', name: 'Content calendar', about: 'Posts and articles, from idea to published.', sections: ['Ideas', 'Writing', 'Editing', 'Scheduled', 'Published'], ideas: 1, tasks: [
+    [0, 'Plan next month’s topics', { due: 5, repeat: 'monthly', priority: 'high' }],
+    [1, 'Example: first post', { start: 5, due: 12, labels: ['content'] }, ['Draft', 'Images', 'Proofread', 'Publish']],
+    [0, 'Review which posts did well', { due: 30, repeat: 'monthly' }]] },
+  { id: 'onboarding', name: 'New team member', about: 'Help someone settle in over their first month.', sections: ['Before day one', 'First week', 'First month', 'Done'], tasks: [
+    [0, 'Prepare their computer and accounts', { due: 0, priority: 'high' }, ['Email', 'Computer', 'TaskTracker invite', 'Building access']],
+    [0, 'Tell the team who is joining', { due: 0 }],
+    [1, 'Welcome and introductions', { due: 1 }],
+    [1, 'Show them the knowledge base', { due: 2 }],
+    [1, 'Give them a small first task', { due: 3 }],
+    [1, 'Check in at the end of the week', { due: 5 }],
+    [2, 'Agree on goals for the first three months', { due: 14, priority: 'high' }],
+    [2, 'Ask what could have gone better', { due: 30 }]] },
+  { id: 'upkeep', name: 'Server and site upkeep', about: 'Repeating checks that keep things running.', sections: ['Checks', 'Repairs', 'Done'], tasks: [
+    [0, 'Check that backups ran', { due: 0, repeat: 'weekly', priority: 'high' }],
+    [0, 'Install updates', { due: 7, repeat: 'monthly' }],
+    [0, 'Check free disk space', { due: 7, repeat: 'monthly' }],
+    [0, 'Test restoring a backup', { due: 30, repeat: 'quarterly', priority: 'high' }],
+    [0, 'Remove accounts nobody uses', { due: 30, repeat: 'quarterly' }],
+    [0, 'Renew certificates and domains', { due: 60, repeat: 'yearly', priority: 'high' }]] },
+  { id: 'brainstorm', name: 'Brainstorming', about: 'A shared ideas panel where the whole team adds ideas and votes.', sections: ['To explore', 'Trying out', 'Decided', 'Done'], ideas: 1,
+    description: 'What are we trying to solve? Change this in Project settings so everyone knows what to think about.', tasks: [
+      [0, 'Ask everyone to add their ideas', { due: 0 }],
+      [0, 'Vote for your favorites', { due: 3 }],
+      [0, 'Pick the best ideas and make them tasks', { due: 5, priority: 'high' }]] },
+];
+const task = ([section, title, options = {}, subtasks = []]) => ({ section, title, ...options, subtasks: subtasks.map((s) => ({ title: s })) });
+module.exports = list.map((t) => ({ ...t, tasks: t.tasks.map(task) }));

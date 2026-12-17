@@ -1,0 +1,12 @@
+{
+  "name": "tasktracker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Self-hosted project and task tracker with teams and GitHub sync",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js"
+  },
+  "engines": { "node": ">=22.13" }
+}
